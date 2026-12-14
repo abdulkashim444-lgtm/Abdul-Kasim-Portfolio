@@ -910,6 +910,7 @@ function ContactForm() {
       const { name, email, message } = parsed.data;
       const res = await fetch("https://formsubmit.co/ajax/abdulkashim444@gmail.com", {
         method: "POST",
+        signal: AbortSignal.timeout(15000),
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           name,
@@ -920,7 +921,8 @@ function ContactForm() {
           _captcha: "false",
         }),
       });
-      if (!res.ok) throw new Error("Request failed");
+      const data = (await res.json()) as { success?: string | boolean };
+      if (!res.ok || String(data.success) !== "true") throw new Error("Request failed");
       toast.success("Message sent! I'll get back to you soon.");
       setValues({ name: "", email: "", message: "" });
     } catch {
