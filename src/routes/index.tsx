@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { z } from "zod";
 import { Toaster, toast } from "sonner";
-import profileAsset from "@/assets/profile.png.asset.json";
+import profileAsset from "@/assets/profile-headshot.png.asset.json";
 import resumeAsset from "@/assets/resume.pdf.asset.json";
 import analyticsDashboardImg from "@/assets/project-analytics-dashboard.jpg";
 import cvObjectDetectionImg from "@/assets/project-cv-object-detection.jpg";
