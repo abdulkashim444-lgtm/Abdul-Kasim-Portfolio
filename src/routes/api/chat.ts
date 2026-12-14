@@ -132,18 +132,18 @@ export const Route = createFileRoute("/api/chat")({
           m.role === "user" ? { ...m, content: sanitizeUser(m.content) } : m,
         );
 
-        const key = process.env.LOVABLE_API_KEY;
+        const key = process.env.GEMINI_API_KEY;
         if (!key) return new Response(JSON.stringify({ error: "AI service is not configured." }), { status: 500 });
 
         try {
-          const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+          const res = await fetch("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
-              "Lovable-API-Key": key,
+              Authorization: `Bearer ${key}`,
             },
             body: JSON.stringify({
-              model: "google/gemini-3.6-flash",
+              model: "gemini-3.6-flash",
               messages: [{ role: "system", content: SYSTEM_PROMPT }, ...trimmed],
             }),
           });
