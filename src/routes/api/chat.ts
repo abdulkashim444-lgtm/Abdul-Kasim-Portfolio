@@ -1,6 +1,5 @@
 
 import { createFileRoute } from "@tanstack/react-router";
-import { env } from "cloudflare:workers";
 import { z } from "zod";
 
 // ============================================
@@ -256,12 +255,7 @@ export const Route = createFileRoute("/api/chat")({
         // ============================================
         // 7. CLOUDFLARE ENVIRONMENT SECRET
         // ============================================
-
-        const key = (
-          env as unknown as {
-            GEMINI_API_KEY?: string;
-          }
-        ).GEMINI_API_KEY;
+const key = process.env.GEMINI_API_KEY;
 
         if (!key) {
           console.error("GEMINI_API_KEY is not configured.");
