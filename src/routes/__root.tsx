@@ -11,7 +11,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
+import { reportError } from "../lib/error-reporting";
 
 function NotFoundComponent() {
   return (
@@ -39,7 +39,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
+    reportError(error, { boundary: "tanstack_root_error_component" });
   }, [error]);
 
   return (
@@ -78,17 +78,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Abdul Kasim — AI Engineer & Full Stack Developer" },
-      { name: "description", content: "Portfolio of Abdul Kasim: AI, ML, data analytics and modern web engineering." },
+      { title: "Abdul Kasim — AI Engineer & Forward Deployed Engineer" },
+      { name: "description", content: "Portfolio of Abdul Kasim: AI engineering, LLM applications, model evaluation and full-stack products — measured, not claimed." },
       { name: "author", content: "Abdul Kasim" },
-      { property: "og:title", content: "Abdul Kasim — AI Engineer & Full Stack Developer" },
-      { property: "og:description", content: "Portfolio of Abdul Kasim: AI, ML, data analytics and modern web engineering." },
+      { property: "og:title", content: "Abdul Kasim — AI Engineer & Forward Deployed Engineer" },
+      { property: "og:description", content: "Portfolio of Abdul Kasim: AI engineering, LLM applications, model evaluation and full-stack products — measured, not claimed." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Abdul Kasim — AI Engineer & Full Stack Developer" },
-      { name: "twitter:description", content: "Portfolio of Abdul Kasim: AI, ML, data analytics and modern web engineering." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/edab73e3-bcca-4d03-8769-b5faff711756/id-preview-10c46103--1f2ecc61-75e8-45e3-9cf2-a6462b1fa4c0.lovable.app-1784825283378.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/edab73e3-bcca-4d03-8769-b5faff711756/id-preview-10c46103--1f2ecc61-75e8-45e3-9cf2-a6462b1fa4c0.lovable.app-1784825283378.png" },
+      { name: "twitter:title", content: "Abdul Kasim — AI Engineer & Forward Deployed Engineer" },
+      { name: "twitter:description", content: "Portfolio of Abdul Kasim: AI engineering, LLM applications, model evaluation and full-stack products — measured, not claimed." },
     ],
     links: [
       { rel: "stylesheet", href: appCss },

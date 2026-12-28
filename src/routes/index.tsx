@@ -11,33 +11,32 @@ import { z } from "zod";
 import { Toaster, toast } from "sonner";
 import profileImg from "@/assets/profile-headshot.png";
 const profileAsset = { url: profileImg };
-import resumeAsset from "@/assets/resume.pdf.asset.json";
 import analyticsDashboardImg from "@/assets/project-analytics-dashboard.jpg";
 import cvObjectDetectionImg from "@/assets/project-cv-object-detection.jpg";
 import { ChatBot } from "@/components/ChatBot";
 
-const RESUME_URL = resumeAsset.url;
+const RESUME_URL = "/Abdul_Kasim_Resume.pdf";
 
 export const Route = createFileRoute("/")({
   component: Portfolio,
   head: () => ({
     meta: [
-      { title: "Abdul Kasim — AI Engineer & Full Stack Developer" },
-      { name: "description", content: "Portfolio of Abdul Kasim: AI, ML, data analytics and modern web engineering." },
-      { property: "og:title", content: "Abdul Kasim — AI Engineer & Full Stack Developer" },
-      { property: "og:description", content: "Portfolio of Abdul Kasim: AI, ML, data analytics and modern web engineering." },
+      { title: "Abdul Kasim — AI Engineer & Forward Deployed Engineer" },
+      { name: "description", content: "Portfolio of Abdul Kasim: AI engineering, LLM applications, model evaluation and full-stack products — measured, not claimed." },
+      { property: "og:title", content: "Abdul Kasim — AI Engineer & Forward Deployed Engineer" },
+      { property: "og:description", content: "Portfolio of Abdul Kasim: AI engineering, LLM applications, model evaluation and full-stack products — measured, not claimed." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
 });
 
-const ROLES = ["AI Engineer", "Full Stack Developer", "Data Analyst", "Software Engineer"];
+const ROLES = ["AI Engineer", "Forward Deployed Engineer", "LLM Application Builder", "Full Stack Developer"];
 
 const STATS = [
   { label: "Projects Completed", value: "20+", icon: Code2 },
-  { label: "Coding Problems Solved", value: "650+", icon: Terminal },
-  { label: "Certifications", value: "10+", icon: Trophy },
+  { label: "Coding Problems Solved", value: "2,250+", icon: Terminal },
+  { label: "Certifications", value: "8", icon: Trophy },
   { label: "Internships", value: "4+", icon: Cpu },
 ];
 
@@ -51,14 +50,14 @@ type ExperienceItem = {
 };
 
 const EXPERIENCES: ExperienceItem[] = [
-  { company: "Blue Stock", role: "Data Analytics Intern", period: "2026",
-    description: "Customer segmentation and behavior analysis producing strategic recommendations for retail optimization." },
-  { company: "Apexsquare Solutions", role: "Front End Developer Intern", period: "Apr 2026 – May 2026",
-    description: "Built responsive React interfaces, integrated REST APIs and improved perceived performance across product surfaces." },
-  { company: "Alfido Tech", role: "Artificial Intelligence Intern", period: "Mar 2026 – Apr 2026",
-    description: "Delivered exploratory analysis and predictive models with Python, Pandas & Scikit-learn for real-world use cases." },
-  { company: "JPMorgan Chase & Co.", role: "Software Engineering Virtual Experience", period: "2026",
-    description: "REST API integration, Kafka event streaming and backend services in a simulated production environment." },
+  { company: "Zetheta Algorithms Pvt. Ltd.", role: "Forward Deployed Engineer Intern", period: "Dec 2026 – Present",
+    description: "Enterprise client deployment simulations: designed an NBFC risk-platform deployment plan (60 requirements, 217 data mappings, 12-week rollout) and led root-cause analysis of a simulated SEV-1 reconciliation incident (847 transactions, ₹12.03 crore) with a timezone hotfix, 25 tests and 14 preventive actions." },
+  { company: "Quasitech Innovations Pvt. Ltd.", role: "PIVOT Program Trainee — Generative AI & LLM Engineering", period: "2026",
+    description: "Hands-on training in LLM fundamentals, prompt engineering, RAG, vector databases and fine-tuning; built ChatGPT/Perplexity-style AI clone applications with LLM APIs and retrieval-based question answering, deployed through weekly assignments and a Demo Day presentation." },
+  { company: "Alfido Tech", role: "Artificial Intelligence Engineer Intern", period: "Mar 2026 – Apr 2026",
+    description: "ML model training and evaluation: data preprocessing, exploratory analysis and predictive models with Python, Pandas, NumPy & Scikit-learn for real-world use cases." },
+  { company: "JPMorgan Chase & Co. (Forage)", role: "Software Engineering Job Simulation", period: "Jan 2026 – Feb 2026",
+    description: "Virtual job simulation covering REST API integration, Kafka event streaming, backend services, debugging and testing in a simulated enterprise workflow." },
 ];
 
 type Project = {
@@ -76,93 +75,111 @@ type Project = {
 
 const PROJECTS: Project[] = [
   {
-    title: "AI-Powered Fake News Detection",
+    title: "VeritasAI — AI News Verification",
     category: "AI/ML",
-    description: "End-to-end ML + NLP system identifying fraudulent news with 85% accuracy.",
+    description: "Live news-verification platform with five verdicts, evaluated on a labelled benchmark.",
     longDescription:
-      "A production-grade NLP pipeline that ingests news articles, extracts linguistic and semantic features, and classifies credibility in real time. Ships with a Flask REST API and a polished React dashboard for analysts.",
+      "Classifies text, URL and image claims into TRUE, PARTIALLY_TRUE, MISLEADING, FALSE or UNVERIFIED using Gemini (React/TypeScript + FastAPI, deployed on Vercel). Evaluated on 200 labelled LIAR benchmark claims; a coverage fix raised the answer rate from 52.3% to 72.5%, with the precision trade-off documented honestly in the repo eval report.",
     highlights: [
-      "85% classification accuracy on held-out data",
-      "TF-IDF + transformer embeddings hybrid model",
-      "Sub-200ms inference behind a Flask REST API",
-      "Responsive React dashboard with explainability",
+      "Five-verdict verification for text / URL / image claims",
+      "Measured on 200 labelled LIAR claims — coverage 52.3% → 72.5%",
+      "Same-question answer cache with honest cached-result flag",
+      "Clearly badged demo fallback when the live model is unavailable",
     ],
     image: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&q=80&w=1200",
-    tech: ["Python", "Flask", "NLP", "React", "Scikit-learn"],
-    github: "https://github.com/abdulkashim444-lgtm/Real-Time-AI-Fake-News-Detection-Verification-Platform",
-    live: "https://verilens-ai.lovable.app/",
+    tech: ["React", "TypeScript", "FastAPI", "Gemini API"],
+    github: "https://github.com/abdulkashim444-lgtm/VeritasAI",
+    live: "https://veritasai-alpha-teal.vercel.app",
     year: "2026",
   },
   {
-    title: "Real-Time Analytics Dashboard",
-    category: "Data",
-    description: "Full-stack analytics processing thousands of daily events with D3.js visualizations.",
-    longDescription:
-      "Event-driven analytics platform with an automated ETL pipeline, PostgreSQL warehouse, and a React + D3.js frontend delivering interactive drilldowns across millions of records.",
-    highlights: [
-      "Automated ETL processing 10k+ events/day",
-      "Dynamic D3.js dashboards with drilldowns",
-      "PostgreSQL warehouse with partitioning",
-      "Role-based access and shareable reports",
-    ],
-    image: analyticsDashboardImg,
-    tech: ["Python", "Pandas", "D3.js", "React", "PostgreSQL"],
-    github: "https://github.com/abdulkashim444-lgtm/Real-time-data-analytics-dashboard",
-    live: "https://resonant-profiterole-1413f2.netlify.app/",
-    year: "2026",
-  },
-  {
-    title: "Computer Vision Object Detection",
+    title: "TrafficVision AI — Video Intelligence",
     category: "Computer Vision",
-    description: "Real-time YOLOv8 detection at 20 FPS on standard hardware with TensorRT.",
+    description: "Real-time vehicle detection, tracking, per-vehicle speed and overspeed alerts.",
     longDescription:
-      "Optimized YOLOv8 inference pipeline with TensorRT acceleration, streaming video ingestion via OpenCV, and a lightweight React viewer for live annotated feeds.",
+      "Real-time video analytics platform (React/TypeScript + FastAPI + OpenCV) with IoU multi-object tracking, zones, alerts and JSON/CSV reports. No-login Guest Mode runs COCO-SSD detection fully in the browser — video never leaves the device — with per-vehicle estimated speed, directional counting and City 40 / Highway 80 km/h overspeed alerts. Face blur ON by default, no identity recognition.",
     highlights: [
-      "20 FPS on commodity GPU with TensorRT",
-      "OpenCV streaming ingest + multi-source",
-      "Custom-trained on domain dataset",
-      "Live annotated web viewer",
+      "Per-vehicle ID, class, confidence and estimated speed",
+      "City 40 / Highway 80 speed-limit zones with red OVERSPEED alerts",
+      "Guest Mode detection runs in-browser — nothing uploaded",
+      "Privacy by design: face blur default ON, no identity recognition",
     ],
     image: cvObjectDetectionImg,
-    tech: ["YOLOv8", "TensorRT", "OpenCV", "Python", "React"],
-    github: "https://github.com/abdulkashim444-lgtm/Computer-Vision-Object-Detection-System",
-    live: "https://venerable-capybara-7b2f7c.netlify.app/",
+    tech: ["React", "TypeScript", "FastAPI", "OpenCV", "COCO-SSD"],
+    github: "https://github.com/abdulkashim444-lgtm/TrafficVision-AI-Intelligent-Real-Time-Video-Analytics-Platform",
+    live: "https://trafficvision-ai-five.vercel.app/guest",
     year: "2026",
   },
   {
-    title: "Customer Segmentation Engine",
-    category: "Data",
-    description: "Unsupervised ML segmenting retail customers to unlock strategic marketing.",
+    title: "ClaimCheck-ML — Trained Classifier",
+    category: "AI/ML",
+    description: "TF-IDF + Logistic Regression claim classifier trained on the LIAR benchmark.",
     longDescription:
-      "Behavioral segmentation of retail customers using K-Means and RFM analysis, surfacing actionable personas and lifetime-value tiers used to drive marketing spend.",
+      "Claim truthfulness classifier trained on 12.8K PolitiFact-labelled LIAR claims (claim text only). Macro-F1 0.43 vs 0.18 majority baseline on the full official test split. Speaker credit-history features were deliberately excluded — an ablation in the repo shows they inflate validation F1 from 0.458 to 0.603 through leakage.",
     highlights: [
-      "RFM + K-Means with silhouette tuning",
-      "Interactive persona explorer",
-      "Lifted campaign ROI in simulations",
-      "Reproducible notebook-to-dashboard flow",
+      "Macro-F1 0.43 vs 0.18 majority baseline (full test split)",
+      "Leakage ablation: speaker history inflates F1 0.458 → 0.603",
+      "TF-IDF + Logistic Regression / LinearSVC, claim text only",
+      "Model card, error analysis and reproducible training code",
     ],
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1200",
-    tech: ["Python", "Pandas", "Scikit-learn", "Plotly"],
-    github: "https://github.com/abdulkashim444-lgtm/Behavioral-customer-segmentation",
-    live: "https://behavioral-customer-segmentation.lovable.app",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=1200",
+    tech: ["Python", "Scikit-learn", "TF-IDF", "NLP"],
+    github: "https://github.com/abdulkashim444-lgtm/ClaimCheck-ML",
+    live: "https://github.com/abdulkashim444-lgtm/ClaimCheck-ML",
     year: "2026",
   },
   {
-    title: "Support Desk — Helpdesk Platform",
-    category: "Full Stack",
-    description: "Full-stack MERN helpdesk with authentication, ticketing and role-based dashboards.",
+    title: "Multi-Agent Research Platform",
+    category: "AI/ML",
+    description: "5-agent research pipeline with a deterministic anti-hallucination layer.",
     longDescription:
-      "A production-style customer support platform: users register, raise tickets across products, and track resolution in real time. JWT auth, protected routes, an admin surface, and a polished React UI built for speed and clarity.",
+      "Planner → Researcher → Extractor → Verifier → Summarizer pipeline with tool use, structured outputs and SSE streaming (React 19, TypeScript). Every claim must match a verbatim source quote or it is revised/deleted before summarization. Per-user data isolation with Supabase Row Level Security.",
     highlights: [
-      "JWT authentication with protected API + client routes",
-      "Ticket lifecycle: create, view, close, add notes",
-      "Role-based dashboards for users and support staff",
-      "MongoDB + Express REST API with clean service layer",
+      "5-agent pipeline with tool use and SSE streaming",
+      "Anti-hallucination layer: verbatim-quote verification",
+      "Supabase Row Level Security per-user isolation",
+      "Vitest-covered pipeline logic",
+    ],
+    image: analyticsDashboardImg,
+    tech: ["React 19", "TypeScript", "Supabase", "LLM Agents"],
+    github: "https://github.com/abdulkashim444-lgtm/Multi-agent-research-platform",
+    live: "https://github.com/abdulkashim444-lgtm/Multi-agent-research-platform",
+    year: "2026",
+  },
+  {
+    title: "OpsPilot — AI Workflow Agent",
+    category: "Full Stack",
+    description: "Propose-only AI agent: human approval precedes any side effect.",
+    longDescription:
+      "AI business-operations agent (FastAPI + React) that reads records and proposes one action but cannot execute it — human approval comes first. Defense-in-depth controls: recipient allowlists, policy checks, role-based access control, full audit logging and retry handling, all proved with tests.",
+    highlights: [
+      "Propose-only design — no execution without human approval",
+      "Recipient allowlists, policy checks and RBAC",
+      "Guardrail tests: malicious recipient blocked, double-approval 409",
+      "Full audit logging and retry handling",
     ],
     image: "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&q=80&w=1200",
-    tech: ["React", "Node.js", "Express", "MongoDB", "JWT"],
-    github: "https://github.com/abdulkashim444-lgtm/Support-Desk",
-    live: "https://aksuportdesk.lovable.app/",
+    tech: ["FastAPI", "React", "Python", "RBAC"],
+    github: "https://github.com/abdulkashim444-lgtm/Opspilot-ai-business-operations-agent",
+    live: "https://github.com/abdulkashim444-lgtm/Opspilot-ai-business-operations-agent",
+    year: "2026",
+  },
+  {
+    title: "SanaCore AI — Q&A Assistant",
+    category: "Full Stack",
+    description: "Basic human Q&A chat assistant with streaming Gemini answers in ~1 second.",
+    longDescription:
+      "A basic question-answering chat assistant (TanStack Start + React + TypeScript) with a server chat route calling Google Gemini directly. Streaming answers in about a second with automatic model fallback when a model is busy, and honest errors when no API key is configured.",
+    highlights: [
+      "Streaming Gemini answers, ~1s typical response",
+      "Automatic model fallback on busy/unavailable models",
+      "Server-side API key — never exposed to the browser",
+      "Deployed on Vercel with GitHub auto-deploy",
+    ],
+    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=1200",
+    tech: ["TanStack Start", "React", "TypeScript", "Gemini API"],
+    github: "https://github.com/abdulkashim444-lgtm/SanaCore-AI",
+    live: "https://sanacore-ai.vercel.app",
     year: "2026",
   },
 ];
@@ -171,27 +188,27 @@ const PROJECT_CATEGORIES = ["All", "AI/ML", "Full Stack", "Data", "Computer Visi
 
 
 const CERTIFICATIONS = [
-  { title: "Machine Learning Specialization", issuer: "Coursera · Stanford / DeepLearning.AI", year: "2026", icon: Brain },
-  { title: "Software Engineering Virtual Experience", issuer: "JPMorgan Chase & Co.", year: "2026", icon: ShieldCheck },
-  { title: "Data Analytics Internship", issuer: "Blue Stock", year: "2026", icon: BarChart },
-  { title: "Artificial Intelligence Internship", issuer: "Alfido Tech", year: "2026", icon: Cpu },
-  { title: "Front End Developer Internship", issuer: "Apexsquare Solutions", year: "2026", icon: Layout },
-  { title: "Problem Solving (650+ Solved)", issuer: "Coding Platforms", year: "Ongoing", icon: Terminal },
-  { title: "Python for Data Science", issuer: "IBM · Coursera", year: "2025", icon: Code2 },
-  { title: "Full Stack Web Development", issuer: "Self-Certified · GitHub Portfolio", year: "2025", icon: Server },
+  { title: "SQL AI Developer Associate (DP-800)", issuer: "Microsoft", year: "2026", icon: Database },
+  { title: "Foundations of Prompt Engineering", issuer: "AWS Training & Certification", year: "2026", icon: Sparkles },
+  { title: "Building Applications with GitHub Copilot Agent Mode", issuer: "Microsoft", year: "2026", icon: Code2 },
+  { title: "Data Analyst 101: Excel, Power BI & BI", issuer: "Microsoft", year: "2026", icon: BarChart },
+  { title: "SOAR – AI to Aspire", issuer: "MSDE Skill India", year: "2026", icon: Brain },
+  { title: "Software Engineering Job Simulation", issuer: "JPMorgan Chase & Co. · Forage", year: "2026", icon: ShieldCheck },
+  { title: "Data Analytics Job Simulation", issuer: "Deloitte Australia · Forage", year: "2026", icon: BarChart },
+  { title: "Machine Learning / Deep Learning", issuer: "Coursera", year: "2026", icon: Cpu },
 ];
 
 const SKILLS = [
-  { title: "Frontend", icon: Layout, items: ["React", "TypeScript", "Tailwind", "Next.js", "HTML/CSS"] },
-  { title: "Backend & Systems", icon: Server, items: ["Node.js", "Express", "Django", "Flask", "REST"] },
-  { title: "AI & Machine Learning", icon: Brain, items: ["TensorFlow", "PyTorch", "Scikit-learn", "CV", "NLP"] },
-  { title: "Data & Analytics", icon: BarChart, items: ["Python", "Pandas", "NumPy", "D3.js", "SQL"] },
-  { title: "Databases & Tools", icon: Database, items: ["PostgreSQL", "MongoDB", "Docker", "Git", "Kafka"] },
-  { title: "Craft", icon: Sparkles, items: ["System Design", "UX", "Perf", "A11y", "Testing"] },
+  { title: "AI & Machine Learning", icon: Brain, items: ["PyTorch", "TensorFlow", "Scikit-learn", "Model Evaluation", "Feature Engineering"] },
+  { title: "NLP & LLMs", icon: Sparkles, items: ["Gemini API", "Prompt Engineering", "LLM Tool-Calling", "Text Classification", "Fine-tuning"] },
+  { title: "AI Agents & RAG", icon: Cpu, items: ["AI Agents", "Agentic Workflows", "RAG", "Vector Search", "Human-in-the-Loop"] },
+  { title: "Computer Vision", icon: Layout, items: ["OpenCV", "YOLO", "Object Detection", "Real-Time Inference", "Tracking"] },
+  { title: "Backend & Deployment", icon: Server, items: ["FastAPI", "Flask", "REST APIs", "Docker", "CI/CD"] },
+  { title: "Languages & Data", icon: Database, items: ["Python", "TypeScript", "Java", "SQL", "PostgreSQL"] },
 ];
 
-const MARQUEE = ["React", "TypeScript", "Python", "TensorFlow", "PyTorch", "Node.js",
-  "PostgreSQL", "Docker", "Kafka", "D3.js", "Next.js", "Tailwind", "OpenCV", "MongoDB"];
+const MARQUEE = ["Python", "PyTorch", "Scikit-learn", "Gemini API", "RAG", "AI Agents",
+  "FastAPI", "React", "TypeScript", "OpenCV", "PostgreSQL", "Docker", "Supabase", "Model Evaluation"];
 
 const NAV = [
   { id: "home", label: "Home" }, { id: "about", label: "About" },
@@ -364,8 +381,8 @@ function Hero() {
           </motion.h2>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}
             className="text-lg text-muted-foreground max-w-xl leading-relaxed mb-10">
-            I craft intelligent software — combining machine learning, data analytics
-            and modern web engineering into products that feel effortless.
+            I build AI products end-to-end — and I measure them. LLM applications, model evaluation
+            and full-stack engineering, with honest numbers behind every claim.
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }} className="flex flex-wrap gap-3 items-center">
             <a href="#projects" className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-accent text-accent-foreground font-medium hover:shadow-glow-lg transition-all">
@@ -498,13 +515,14 @@ function About() {
           <div className="text-xs font-mono uppercase tracking-widest text-accent mb-3">About Me</div>
           <h3 className="text-3xl md:text-5xl font-bold mb-6">Turning complex problems into <span className="text-gradient">elegant systems</span>.</h3>
           <p className="text-muted-foreground text-lg leading-relaxed mb-4">
-            I'm a passionate engineer who lives at the intersection of AI, data and product.
-            From training neural networks to shipping polished React interfaces, I care about
-            details — how something loads, how it feels, how it scales.
+            I'm an AI intern candidate (B.Tech CSE, OP Jindal University, GPA 8.0/10) who builds
+            AI products end-to-end — and measures them. From training classifiers with leakage
+            controls to deploying live verification and video-analytics platforms, every project
+            says exactly what it does, what it measured, and where it falls short.
           </p>
           <p className="text-muted-foreground leading-relaxed">
-            When I'm not coding, I'm solving coding problems (650+ solved), exploring new ML
-            papers, or reverse-engineering great product experiences.
+            I've solved 2,250+ programming problems across LeetCode, Codeforces and HackerRank,
+            and I mentor junior students in programming fundamentals and web development.
           </p>
         </motion.div>
       </div>

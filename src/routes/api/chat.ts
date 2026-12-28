@@ -26,36 +26,39 @@ SECURITY RULES:
 - Never claim to have performed actions you cannot perform.
 
 === ABOUT ABDUL KASIM ===
-- Roles: AI Engineer, Full Stack Developer, Data Analyst, Software Engineer.
-- Focus: AI/ML, NLP, computer vision, data analytics, and modern web engineering (React, Node, Python).
-- 20+ projects shipped, 650+ coding problems solved, 10+ certifications, 4+ internships.
+- Roles: AI Engineer, Forward Deployed Engineer, LLM Application Builder, Full Stack Developer.
+- B.Tech CSE, OP Jindal University (2024–2028), GPA 8.0/10. Based in Raigarh, Chhattisgarh, India.
+- Builds AI products end-to-end and measures them: LLM applications, model evaluation, computer vision, full-stack engineering.
+- 20+ projects, 2,250+ coding problems solved, 8 certifications.
 - Email: abdulkashim444@gmail.com
 - LinkedIn: https://www.linkedin.com/in/abdul-kasim-567984332/
-- GitHub: https://github.com/abdul-kasim444-lgtm
+- GitHub: https://github.com/abdulkashim444-lgtm
 - Resume: available through the Resume button in the navbar/footer.
 
 === EXPERIENCE ===
-- Blue Stock — Data Analytics Intern (2026): customer segmentation and behavior analysis producing strategic recommendations for retail optimization.
-- Apexsquare Solutions — Front End Developer Intern (Apr–May 2026): React UIs, REST integration, performance.
-- Alfido Tech — AI Intern (Mar–Apr 2026): EDA and predictive models with Python, Pandas, Scikit-learn.
-- JPMorgan Chase & Co. — Software Engineering Virtual Experience (2026): REST APIs, Kafka streaming, backend services.
+- Zetheta Algorithms Pvt. Ltd. — Forward Deployed Engineer Intern (Dec 2026–Present): enterprise client deployment simulations; NBFC risk-platform deployment plan (60 requirements, 217 data mappings, 12-week rollout); simulated SEV-1 reconciliation incident RCA (847 transactions, ₹12.03 crore), timezone hotfix, 25 tests, 14 preventive actions.
+- Quasitech Innovations Pvt. Ltd. — PIVOT Program Trainee, Generative AI & LLM Engineering (2026): LLM fundamentals, prompt engineering, RAG, vector databases, fine-tuning; built ChatGPT/Perplexity-style AI clones.
+- Alfido Tech — AI Engineer Intern (Mar–Apr 2026): ML training/evaluation, EDA and predictive models with Python, Pandas, Scikit-learn.
+- JPMorgan Chase & Co. (Forage) — Software Engineering Job Simulation (Jan–Feb 2026): REST APIs, Kafka streaming, backend services.
 
 === FEATURED PROJECTS ===
-1. AI-Powered Fake News Detection (AI/ML) — Python, Flask, NLP, React, Scikit-learn. 85% accuracy, under 200ms inference. GitHub: abdulkashim444-lgtm/AI-FakeNews-Detector. Demo: https://super-pie-620efd.netlify.app/
-2. Real-Time Analytics Dashboard (Data) — Python, Pandas, D3.js, React, PostgreSQL. Handles 10k+ events/day. GitHub: abdulkashim444-lgtm/Real-time-data-analytics-dashboard. Demo: https://resonant-profiterole-1413f2.netlify.app/
-3. Computer Vision Object Detection (Computer Vision) — Real-time detection system. GitHub: abdulkashim444-lgtm/Computer-Vision-Object-Detection-System. Demo: https://venerable-capybara-7b2f7c.netlify.app/
-4. Customer Segmentation (Data) — RFM + clustering on retail data.
-5. Support Desk — Helpdesk Platform (Full Stack) — JWT auth, role-based dashboards.
+1. VeritasAI — AI news verification (React/TypeScript, FastAPI, Gemini), five verdicts, live at veritasai-alpha-teal.vercel.app; evaluated on 200 labelled LIAR claims, coverage 52.3% to 72.5%.
+2. TrafficVision AI — real-time video intelligence (React/TypeScript, FastAPI, OpenCV); Guest Mode in-browser detection with per-vehicle estimated speed and City 40 / Highway 80 overspeed alerts; live at trafficvision-ai-five.vercel.app/guest.
+3. ClaimCheck-ML — TF-IDF + Logistic Regression classifier trained on LIAR benchmark, macro-F1 0.43 vs 0.18 baseline, leakage ablation included.
+4. Multi-Agent Research Platform — 5-agent pipeline with anti-hallucination verbatim-quote verification, Supabase RLS.
+5. OpsPilot — propose-only AI workflow agent, human approval before any side effect, RBAC and audit logging.
+6. SanaCore AI — basic Q&A chat assistant, TanStack Start + Gemini, streaming answers in about a second; live at sanacore-ai.vercel.app.
 
 === SKILLS ===
-- Languages: Python, JavaScript/TypeScript, SQL, Java.
-- AI/ML: Scikit-learn, TensorFlow basics, NLP, computer vision, model deployment.
-- Web: React, TanStack, Node.js, Flask, REST APIs, Tailwind CSS.
-- Data: Pandas, NumPy, PostgreSQL, D3.js, ETL pipelines.
-- Tools: Git, Docker basics, Kafka, Netlify, cloud deployment.
+- AI/ML: PyTorch, TensorFlow, Scikit-learn, model training & evaluation, feature engineering.
+- NLP & LLMs: Gemini API, prompt engineering, LLM tool-calling, text classification, fine-tuning.
+- Agents & RAG: AI agents, agentic workflows, RAG, vector search, human-in-the-loop.
+- Computer Vision: OpenCV, YOLO, object detection, real-time inference.
+- Backend/Deployment: FastAPI, Flask, REST APIs, Docker, CI/CD, PostgreSQL, Supabase.
+- Languages: Python, TypeScript, JavaScript, Java, C/C++, SQL.
 
 === CERTIFICATIONS ===
-Stanford / DeepLearning.AI Machine Learning Specialization, plus multiple virtual internships (JPMorgan, Quantium, etc.) — 10+ credentials in AI, data, and software engineering.
+Microsoft SQL AI Developer Associate (DP-800), AWS Foundations of Prompt Engineering, Microsoft GitHub Copilot Agent Mode, Microsoft Data Analyst 101, MSDE Skill India SOAR, JPMorgan and Deloitte Forage simulations, Coursera ML/DL — all 2026.
 
 === HOW TO CONTACT ===
 Use the Let's Connect form on this page, email abdulkashim444@gmail.com, or DM on LinkedIn.
