@@ -284,6 +284,17 @@ export const Route = createFileRoute("/api/chat")({
         const lastQuestion =
           [...trimmed].reverse().find((m) => m.role === "user")?.content ?? "";
 
+        // Suggested questions get an instant, correct answer (no model wait).
+        const SUGGESTED = [
+          "who is abdul kasim?",
+          "show me his best projects",
+          "what tech stack does he use?",
+          "how can i hire or contact him?",
+        ];
+        if (SUGGESTED.includes(lastQuestion.trim().toLowerCase())) {
+          return jsonResponse({ reply: fallbackReply(lastQuestion), fallback: true });
+        }
+
         if (!key) {
           console.error("GEMINI_API_KEY is not configured; serving instant answer.");
           return jsonResponse({ reply: fallbackReply(lastQuestion), fallback: true });
@@ -312,12 +323,12 @@ export const Route = createFileRoute("/api/chat")({
                     parts: [{ text: m.content }],
                   })),
                   generationConfig: {
-                    maxOutputTokens: 350,
+                    maxOutputTokens: 250,
                     temperature: 0.4,
                     thinkingConfig: { thinkingBudget: 0 },
                   },
                 }),
-                signal: AbortSignal.timeout(index === 0 ? 8_000 : 6_000),
+                signal: AbortSignal.timeout(index === 0 ? 6_000 : 5_000),
               },
             );
 

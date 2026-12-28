@@ -99,7 +99,7 @@ async function viaFormSubmit(c: Contact, request: Request): Promise<boolean> {
       _template: "table",
       _captcha: "false",
     }),
-    signal: AbortSignal.timeout(10_000),
+    signal: AbortSignal.timeout(6_000),
   });
   const data = (await res.json().catch(() => null)) as {
     success?: string | boolean;
