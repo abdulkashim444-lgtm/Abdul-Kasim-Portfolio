@@ -9,7 +9,9 @@
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "lint": "eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "prebuild": "node scripts/decode-resume.mjs",
+    "predev": "node scripts/decode-resume.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
