@@ -903,6 +903,7 @@ function ContactForm() {
   const [values, setValues] = useState<ContactValues>({ name: "", email: "", message: "" });
   const [errors, setErrors] = useState<ContactErrors>({});
   const [submitting, setSubmitting] = useState(false);
+  const [sent, setSent] = useState(false);
   const nameId = useId(); const emailId = useId(); const messageId = useId();
 
   const update = (k: keyof ContactValues) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -924,29 +925,26 @@ function ContactForm() {
       return;
     }
     setSubmitting(true);
+    setSent(false);
     try {
       const { name, email, message } = parsed.data;
-      const res = await fetch("https://formsubmit.co/ajax/abdulkashim444@gmail.com", {
+      const res = await fetch("/api/contact", {
         method: "POST",
-        signal: AbortSignal.timeout(15000),
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          name,
-          email,
-          message,
-          _subject: `New portfolio message from ${name}`,
-          _template: "table",
-          _captcha: "false",
-        }),
+        signal: AbortSignal.timeout(20000),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, message }),
       });
-      const data = (await res.json()) as { success?: string | boolean };
-      if (!res.ok || String(data.success) !== "true") throw new Error("Request failed");
+      const data = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+      if (!res.ok || !data?.ok) throw new Error(data?.error ?? "Request failed");
+      setSent(true);
       toast.success("Message sent! I'll get back to you soon.");
       setValues({ name: "", email: "", message: "" });
-    } catch {
-      const body = encodeURIComponent(`${values.message}\n\n— ${values.name} (${values.email})`);
-      window.location.href = `mailto:abdulkashim444@gmail.com?subject=${encodeURIComponent("Hello from your portfolio")}&body=${body}`;
-      toast.error("Couldn't send directly — opening your email app as fallback.");
+    } catch (err) {
+      toast.error(
+        err instanceof Error && err.message !== "Request failed"
+          ? err.message
+          : "Couldn't send right now — please email abdulkashim444@gmail.com directly.",
+      );
     } finally {
       setSubmitting(false);
     }
@@ -981,7 +979,7 @@ function ContactForm() {
         disabled={submitting}
         className="mt-2 inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-accent text-accent-foreground font-semibold hover:shadow-glow-lg transition-all disabled:opacity-70"
       >
-        {submitting ? <Loader2 size={18} className="animate-spin" /> : <>Send Message <Send size={18} /></>}
+        {submitting ? <><Loader2 size={18} className="animate-spin" /> Sending…</> : sent ? <>Message Sent ✓</> : <>Send Message <Send size={18} /></>}
       </button>
     </form>
   );

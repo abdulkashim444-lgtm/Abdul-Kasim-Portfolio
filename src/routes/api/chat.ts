@@ -168,7 +168,30 @@ function jsonResponse(
 }
 
 // ============================================
-// 6. API ROUTE
+// 6. INSTANT FALLBACK ANSWERS
+// ============================================
+// If the AI model is busy/unavailable, visitors still get a correct,
+// instant answer from portfolio facts instead of a timeout dead end.
+
+function fallbackReply(question: string): string {
+  const q = question.toLowerCase();
+  if (q.includes("project")) {
+    return "Abdul's best projects:\n- **VeritasAI** — AI news verification, live at veritasai-alpha-teal.vercel.app\n- **TrafficVision AI** — per-vehicle speed + City 40 / Highway 80 overspeed alerts, live at trafficvision-ai-five.vercel.app/guest\n- **ClaimCheck-ML** — LIAR classifier, macro-F1 0.43 vs 0.18 baseline\n- **Multi-Agent Research Platform**, **OpsPilot**, and **SanaCore AI** (sanacore-ai.vercel.app)\n\n[[sources: Projects | \"VeritasAI — AI news verification\"]]";
+  }
+  if (q.includes("stack") || q.includes("skill") || q.includes("tech")) {
+    return "Abdul's tech stack: **Python, TypeScript**, PyTorch/TensorFlow/Scikit-learn, Gemini LLM APIs, RAG and AI agents, OpenCV/YOLO computer vision, FastAPI, React, PostgreSQL/Supabase, Docker and CI/CD.\n\n[[sources: Skills | \"Gemini API, prompt engineering, LLM tool-calling\"]]";
+  }
+  if (q.includes("hire") || q.includes("contact") || q.includes("email") || q.includes("reach")) {
+    return "You can hire or contact Abdul via the **Let's Connect** form on this page, email **abdulkashim444@gmail.com**, or LinkedIn: linkedin.com/in/abdul-kasim-567984332. He is looking for AI Engineer / Forward Deployed Engineer opportunities.\n\n[[sources: Contact | \"email abdulkashim444@gmail.com\"]]";
+  }
+  if (q.includes("experience") || q.includes("work") || q.includes("intern")) {
+    return "Abdul is a **Forward Deployed Engineer Intern at Zetheta** (Dec 2026–Present), before that a **PIVOT Program Trainee at Quasitech Innovations** (LLM/RAG training) and AI Intern at Alfido Tech.\n\n[[sources: Experience | \"Zetheta Algorithms Pvt. Ltd. — Forward Deployed Engineer Intern\"]]";
+  }
+  return "**Abdul Kasim** is an AI Engineer & Forward Deployed Engineer, B.Tech CSE at OP Jindal University (2024–2028, GPA 8.0/10). He builds measured AI products — VeritasAI, TrafficVision AI, ClaimCheck-ML — and is currently an FDE Intern at Zetheta. Ask me about his projects, skills, or how to contact him.\n\n[[sources: About | \"Roles: AI Engineer, Forward Deployed Engineer\"]]";
+}
+
+// ============================================
+// 7. API ROUTE
 // ============================================
 
 export const Route = createFileRoute("/api/chat")({
@@ -246,7 +269,7 @@ export const Route = createFileRoute("/api/chat")({
 
         // Keep recent conversation history.
         const trimmed = parsed.data.messages
-          .slice(-12)
+          .slice(-6)
           .map((message) => ({
             ...message,
             content:
@@ -257,142 +280,67 @@ export const Route = createFileRoute("/api/chat")({
 
         // ============================================
         // 7. CLOUDFLARE ENVIRONMENT SECRET
-        // ============================================
-const key = process.env.GEMINI_API_KEY;
+                const key = process.env.GEMINI_API_KEY;
+        const lastQuestion =
+          [...trimmed].reverse().find((m) => m.role === "user")?.content ?? "";
 
         if (!key) {
-          console.error("GEMINI_API_KEY is not configured.");
-
-          return jsonResponse(
-            { error: "AI service is not configured." },
-            500,
-          );
+          console.error("GEMINI_API_KEY is not configured; serving instant answer.");
+          return jsonResponse({ reply: fallbackReply(lastQuestion), fallback: true });
         }
 
-        // ============================================
-        // 8. GEMINI API REQUEST
-        // ============================================
+        // Fast lite models only. The previous gemini-3.6-flash took 20s+
+        // (thinking model) and timed out. Lite models answer in ~1s.
+        // No long retries: first model gets 10s, fallback gets 8s, then an
+        // instant portfolio-facts answer — never a timeout dead end.
+        const MODELS = ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite"];
 
-        try {
-          const response = await fetch(
-            "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
-            {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-                Authorization: `Bearer ${key}`,
+        for (const [index, model] of MODELS.entries()) {
+          try {
+            const response = await fetch(
+              "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+              {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  Authorization: `Bearer ${key}`,
+                },
+                body: JSON.stringify({
+                  model,
+                  max_tokens: 350,
+                  temperature: 0.4,
+                  messages: [
+                    { role: "system", content: SYSTEM_PROMPT },
+                    ...trimmed,
+                  ],
+                }),
+                signal: AbortSignal.timeout(index === 0 ? 10_000 : 8_000),
               },
-              body: JSON.stringify({
-                model: "gemini-3.6-flash",
-                reasoning_effort: "low",
-                messages: [
-                  {
-                    role: "system",
-                    content: SYSTEM_PROMPT,
-                  },
-                  ...trimmed,
-                ],
-              }),
-              signal: AbortSignal.timeout(20_000),
-            },
-          );
+            );
 
-          // ============================================
-          // 9. HANDLE GEMINI API ERRORS
-          // ============================================
-
-          if (!response.ok) {
-            const errorBody = await response.text();
-
-            // Log useful debugging information.
-            // Never log the API key.
-            console.error("Gemini API error:", {
-              status: response.status,
-              response: errorBody.slice(0, 1000),
-            });
-
-            if (response.status === 429) {
-              return jsonResponse(
-                {
-                  error: "AI is busy. Please try again in a moment.",
-                },
-                429,
-                { "Retry-After": "30" },
-              );
+            if (!response.ok) {
+              console.error("Gemini API error:", model, response.status);
+              continue;
             }
 
-            if (response.status === 402) {
-              return jsonResponse(
-                {
-                  error: "AI service credits are exhausted. Please contact Abdul.",
-                },
-                402,
-              );
-            }
+            const data = (await response.json()) as {
+              choices?: Array<{ message?: { content?: string | null } }>;
+            };
+            const reply = data.choices?.[0]?.message?.content;
 
-            if (response.status === 401 || response.status === 403) {
-              return jsonResponse(
-                {
-                  error: "AI service authentication failed. Please contact Abdul.",
-                },
-                502,
-              );
+            if (typeof reply === "string" && reply.trim()) {
+              return jsonResponse({ reply: reply.slice(0, 2500) });
             }
-
-            return jsonResponse(
-              { error: "AI service is temporarily unavailable." },
-              502,
+          } catch (error) {
+            console.error(
+              "Chat model failed:",
+              model,
+              error instanceof Error ? error.message : "Unknown error",
             );
           }
-
-          // ============================================
-          // 10. PROCESS AI RESPONSE
-          // ============================================
-
-          const data = (await response.json()) as {
-            choices?: Array<{
-              message?: {
-                content?: string | null;
-              };
-            }>;
-          };
-
-          const reply = data.choices?.[0]?.message?.content;
-
-          if (typeof reply !== "string" || !reply.trim()) {
-            console.error("Gemini returned an empty or invalid response.");
-
-            return jsonResponse(
-              { error: "The AI returned an empty response. Please retry." },
-              502,
-            );
-          }
-
-          return jsonResponse({
-            reply: reply.slice(0, 2500),
-          });
-        } catch (error) {
-          const isTimeout =
-            error instanceof Error &&
-            error.name === "TimeoutError";
-
-          console.error("Chat API request failed:", {
-            message:
-              error instanceof Error
-                ? error.message
-                : "Unknown error",
-            timeout: isTimeout,
-          });
-
-          return jsonResponse(
-            {
-              error: isTimeout
-                ? "AI response timed out. Please try again."
-                : "Network error. Please try again.",
-            },
-            503,
-          );
         }
+
+        return jsonResponse({ reply: fallbackReply(lastQuestion), fallback: true });
       },
     },
   },

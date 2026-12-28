@@ -4,7 +4,7 @@ import { X, Send, Loader2, Sparkles, User, BookOpen } from "lucide-react";
 import kasimAvatar from "@/assets/kasim-ai-avatar.png";
 
 type Source = { section: string; quote: string };
-type Msg = { role: "user" | "assistant"; content: string; time?: string; sources?: Source[] };
+type Msg = { role: "user" | "assistant"; content: string; time?: string; sources?: Source[]; fallback?: boolean };
 
 const SUGGESTIONS = [
   "Who is Abdul Kasim?",
@@ -63,15 +63,16 @@ export function ChatBot() {
     try {
       const res = await fetch("/api/chat", {
         method: "POST",
+        signal: AbortSignal.timeout(25000),
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages: next.map(({ role, content }) => ({ role, content })) }),
       });
-      const data = (await res.json()) as { reply?: string; error?: string };
+      const data = (await res.json()) as { reply?: string; error?: string; fallback?: boolean };
       const raw = data.reply ?? data.error ?? "Something went wrong.";
       const { content, sources } = extractSources(raw);
       setMessages((m) => [
         ...m,
-        { role: "assistant", content, sources, time: nowLabel() },
+        { role: "assistant", content, sources, fallback: data.fallback, time: nowLabel() },
       ]);
     } catch {
       setMessages((m) => [...m, { role: "assistant", content: "Network error — please try again.", time: nowLabel() }]);
@@ -243,6 +244,9 @@ function MessageBubble({ msg }: { msg: Msg }) {
           }`}
           dangerouslySetInnerHTML={{ __html: renderLite(msg.content) }}
         />
+        {!isUser && msg.fallback && (
+          <div className="mt-1 text-[10px] px-2 py-0.5 rounded-full border border-border-soft bg-muted/40 text-muted-foreground">Instant answer</div>
+        )}
         {!isUser && msg.sources && msg.sources.length > 0 && (
           <div className="mt-1.5 flex flex-col gap-1 max-w-full">
             <div className="flex items-center gap-1 text-[10px] uppercase tracking-wider text-muted-foreground/80 font-semibold">
