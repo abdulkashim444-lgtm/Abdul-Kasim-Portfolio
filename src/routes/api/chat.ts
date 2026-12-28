@@ -298,23 +298,26 @@ export const Route = createFileRoute("/api/chat")({
         for (const [index, model] of MODELS.entries()) {
           try {
             const response = await fetch(
-              "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+              `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
               {
                 method: "POST",
                 headers: {
                   "Content-Type": "application/json",
-                  Authorization: `Bearer ${key}`,
+                  "x-goog-api-key": key,
                 },
                 body: JSON.stringify({
-                  model,
-                  max_tokens: 350,
-                  temperature: 0.4,
-                  messages: [
-                    { role: "system", content: SYSTEM_PROMPT },
-                    ...trimmed,
-                  ],
+                  systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+                  contents: trimmed.map((m) => ({
+                    role: m.role === "assistant" ? "model" : "user",
+                    parts: [{ text: m.content }],
+                  })),
+                  generationConfig: {
+                    maxOutputTokens: 350,
+                    temperature: 0.4,
+                    thinkingConfig: { thinkingBudget: 0 },
+                  },
                 }),
-                signal: AbortSignal.timeout(index === 0 ? 10_000 : 8_000),
+                signal: AbortSignal.timeout(index === 0 ? 8_000 : 6_000),
               },
             );
 
@@ -324,9 +327,13 @@ export const Route = createFileRoute("/api/chat")({
             }
 
             const data = (await response.json()) as {
-              choices?: Array<{ message?: { content?: string | null } }>;
+              candidates?: Array<{
+                content?: { parts?: Array<{ text?: string }> };
+              }>;
             };
-            const reply = data.choices?.[0]?.message?.content;
+            const reply = data.candidates?.[0]?.content?.parts
+              ?.map((part) => part.text ?? "")
+              .join("");
 
             if (typeof reply === "string" && reply.trim()) {
               return jsonResponse({ reply: reply.slice(0, 2500) });
