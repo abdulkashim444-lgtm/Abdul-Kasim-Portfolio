@@ -109,4 +109,4 @@ This portfolio represents not only the projects I've built but also my commitmen
 
 ## Check out : 
 
-  https://abdul-kasim.lovable.app/
+  https://abdul-kasim-portfolio.pages.dev/
