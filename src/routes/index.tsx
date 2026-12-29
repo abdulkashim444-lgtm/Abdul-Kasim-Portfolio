@@ -52,7 +52,7 @@ type ExperienceItem = {
 const EXPERIENCES: ExperienceItem[] = [
   { company: "Zetheta Algorithms Pvt. Ltd.", role: "Forward Deployed Engineer Intern", period: "Dec 2026 – Present",
     description: "Enterprise client deployment simulations: designed an NBFC risk-platform deployment plan (60 requirements, 217 data mappings, 12-week rollout) and led root-cause analysis of a simulated SEV-1 reconciliation incident (847 transactions, ₹12.03 crore) with a timezone hotfix, 25 tests and 14 preventive actions." },
-  { company: "Quasitech Innovations Pvt. Ltd.", role: "PIVOT Program Trainee — Generative AI & LLM Engineering", period: "2026",
+  { company: "Quasitech Innovations Pvt. Ltd.", role: "PIVOT Program Trainee — Generative AI & LLM Engineering", period: "Jul 2026 – Aug 2026",
     description: "Hands-on training in LLM fundamentals, prompt engineering, RAG, vector databases and fine-tuning; built ChatGPT/Perplexity-style AI clone applications with LLM APIs and retrieval-based question answering, deployed through weekly assignments and a Demo Day presentation." },
   { company: "Alfido Tech", role: "Artificial Intelligence Engineer Intern", period: "Mar 2026 – Apr 2026",
     description: "ML model training and evaluation: data preprocessing, exploratory analysis and predictive models with Python, Pandas, NumPy & Scikit-learn for real-world use cases." },

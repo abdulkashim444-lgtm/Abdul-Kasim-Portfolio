@@ -37,7 +37,7 @@ SECURITY RULES:
 
 === EXPERIENCE ===
 - Zetheta Algorithms Pvt. Ltd. — Forward Deployed Engineer Intern (Dec 2026–Present): enterprise client deployment simulations; NBFC risk-platform deployment plan (60 requirements, 217 data mappings, 12-week rollout); simulated SEV-1 reconciliation incident RCA (847 transactions, ₹12.03 crore), timezone hotfix, 25 tests, 14 preventive actions.
-- Quasitech Innovations Pvt. Ltd. — PIVOT Program Trainee, Generative AI & LLM Engineering (2026): LLM fundamentals, prompt engineering, RAG, vector databases, fine-tuning; built ChatGPT/Perplexity-style AI clones.
+- Quasitech Innovations Pvt. Ltd. — PIVOT Program Trainee, Generative AI & LLM Engineering (Jul–Aug 2026): LLM fundamentals, prompt engineering, RAG, vector databases, fine-tuning; built ChatGPT/Perplexity-style AI clones.
 - Alfido Tech — AI Engineer Intern (Mar–Apr 2026): ML training/evaluation, EDA and predictive models with Python, Pandas, Scikit-learn.
 - JPMorgan Chase & Co. (Forage) — Software Engineering Job Simulation (Jan–Feb 2026): REST APIs, Kafka streaming, backend services.
 
@@ -185,7 +185,7 @@ function fallbackReply(question: string): string {
     return "You can hire or contact Abdul via the **Let's Connect** form on this page, email **abdulkashim444@gmail.com**, or LinkedIn: linkedin.com/in/abdul-kasim-567984332. He is looking for AI Engineer / Forward Deployed Engineer opportunities.\n\n[[sources: Contact | \"email abdulkashim444@gmail.com\"]]";
   }
   if (q.includes("experience") || q.includes("work") || q.includes("intern")) {
-    return "Abdul is a **Forward Deployed Engineer Intern at Zetheta** (Dec 2026–Present), before that a **PIVOT Program Trainee at Quasitech Innovations** (LLM/RAG training) and AI Intern at Alfido Tech.\n\n[[sources: Experience | \"Zetheta Algorithms Pvt. Ltd. — Forward Deployed Engineer Intern\"]]";
+    return "Abdul is a **Forward Deployed Engineer Intern at Zetheta** (Dec 2026–Present), before that a **PIVOT Program Trainee at Quasitech Innovations** (Jul–Aug 2026, LLM/RAG training) and AI Intern at Alfido Tech.\n\n[[sources: Experience | \"Zetheta Algorithms Pvt. Ltd. — Forward Deployed Engineer Intern\"]]";
   }
   return "**Abdul Kasim** is an AI Engineer & Forward Deployed Engineer, B.Tech CSE at OP Jindal University (2024–2028, GPA 8.0/10). He builds measured AI products — VeritasAI, TrafficVision AI, ClaimCheck-ML — and is currently an FDE Intern at Zetheta. Ask me about his projects, skills, or how to contact him.\n\n[[sources: About | \"Roles: AI Engineer, Forward Deployed Engineer\"]]";
 }
