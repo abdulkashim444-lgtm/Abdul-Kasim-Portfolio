@@ -161,7 +161,7 @@ const PROJECTS: Project[] = [
     image: "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&q=80&w=1200",
     tech: ["FastAPI", "React", "Python", "RBAC"],
     github: "https://github.com/abdulkashim444-lgtm/Opspilot-ai-business-operations-agent",
-    live: "https://github.com/abdulkashim444-lgtm/Opspilot-ai-business-operations-agent",
+    live: "https://opspilot-psi-seven.vercel.app/",
     year: "2026",
   },
   {

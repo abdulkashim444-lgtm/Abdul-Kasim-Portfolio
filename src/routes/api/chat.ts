@@ -46,7 +46,7 @@ SECURITY RULES:
 2. TrafficVision AI — real-time video intelligence (React/TypeScript, FastAPI, OpenCV); Guest Mode in-browser detection with per-vehicle estimated speed and City 40 / Highway 80 overspeed alerts; live at trafficvision-ai-five.vercel.app/guest.
 3. ClaimCheck-ML — TF-IDF + Logistic Regression classifier trained on LIAR benchmark, macro-F1 0.43 vs 0.18 baseline, leakage ablation included.
 4. Multi-Agent Research Platform — 5-agent pipeline with anti-hallucination verbatim-quote verification, Supabase RLS.
-5. OpsPilot — propose-only AI workflow agent, human approval before any side effect, RBAC and audit logging.
+5. OpsPilot — propose-only AI workflow agent, human approval before any side effect, RBAC and audit logging; live at opspilot-psi-seven.vercel.app.
 6. SanaCore AI — basic Q&A chat assistant, TanStack Start + Gemini, streaming answers in about a second; live at sanacore-ai.vercel.app.
 
 === SKILLS ===
@@ -176,7 +176,7 @@ function jsonResponse(
 function fallbackReply(question: string): string {
   const q = question.toLowerCase();
   if (q.includes("project")) {
-    return "Abdul's best projects:\n- **VeritasAI** — AI news verification, live at veritasai-alpha-teal.vercel.app\n- **TrafficVision AI** — per-vehicle speed + City 40 / Highway 80 overspeed alerts, live at trafficvision-ai-five.vercel.app/guest\n- **ClaimCheck-ML** — LIAR classifier, macro-F1 0.43 vs 0.18 baseline\n- **Multi-Agent Research Platform** (multi-agent-research-platform-ten.vercel.app), **OpsPilot**, and **SanaCore AI** (sanacore-ai.vercel.app)\n\n[[sources: Projects | \"VeritasAI — AI news verification\"]]";
+    return "Abdul's best projects:\n- **VeritasAI** — AI news verification, live at veritasai-alpha-teal.vercel.app\n- **TrafficVision AI** — per-vehicle speed + City 40 / Highway 80 overspeed alerts, live at trafficvision-ai-five.vercel.app/guest\n- **ClaimCheck-ML** — LIAR classifier, macro-F1 0.43 vs 0.18 baseline\n- **Multi-Agent Research Platform** (multi-agent-research-platform-ten.vercel.app), **OpsPilot** (opspilot-psi-seven.vercel.app), and **SanaCore AI** (sanacore-ai.vercel.app)\n\n[[sources: Projects | \"VeritasAI — AI news verification\"]]";
   }
   if (q.includes("stack") || q.includes("skill") || q.includes("tech")) {
     return "Abdul's tech stack: **Python, TypeScript**, PyTorch/TensorFlow/Scikit-learn, Gemini LLM APIs, RAG and AI agents, OpenCV/YOLO computer vision, FastAPI, React, PostgreSQL/Supabase, Docker and CI/CD.\n\n[[sources: Skills | \"Gemini API, prompt engineering, LLM tool-calling\"]]";
