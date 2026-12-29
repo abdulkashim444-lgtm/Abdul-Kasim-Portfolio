@@ -141,9 +141,9 @@ const PROJECTS: Project[] = [
       "Vitest-covered pipeline logic",
     ],
     image: analyticsDashboardImg,
-    tech: ["React 19", "TypeScript", "Supabase", "LLM Agents"],
+    tech: ["React 19", "TypeScript", "Supabase", "Google Gemini", "LLM Agents"],
     github: "https://github.com/abdulkashim444-lgtm/Multi-agent-research-platform",
-    live: "https://github.com/abdulkashim444-lgtm/Multi-agent-research-platform",
+    live: "https://multi-agent-research-platform-ten.vercel.app/",
     year: "2026",
   },
   {

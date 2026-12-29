@@ -176,7 +176,7 @@ function jsonResponse(
 function fallbackReply(question: string): string {
   const q = question.toLowerCase();
   if (q.includes("project")) {
-    return "Abdul's best projects:\n- **VeritasAI** — AI news verification, live at veritasai-alpha-teal.vercel.app\n- **TrafficVision AI** — per-vehicle speed + City 40 / Highway 80 overspeed alerts, live at trafficvision-ai-five.vercel.app/guest\n- **ClaimCheck-ML** — LIAR classifier, macro-F1 0.43 vs 0.18 baseline\n- **Multi-Agent Research Platform**, **OpsPilot**, and **SanaCore AI** (sanacore-ai.vercel.app)\n\n[[sources: Projects | \"VeritasAI — AI news verification\"]]";
+    return "Abdul's best projects:\n- **VeritasAI** — AI news verification, live at veritasai-alpha-teal.vercel.app\n- **TrafficVision AI** — per-vehicle speed + City 40 / Highway 80 overspeed alerts, live at trafficvision-ai-five.vercel.app/guest\n- **ClaimCheck-ML** — LIAR classifier, macro-F1 0.43 vs 0.18 baseline\n- **Multi-Agent Research Platform** (multi-agent-research-platform-ten.vercel.app), **OpsPilot**, and **SanaCore AI** (sanacore-ai.vercel.app)\n\n[[sources: Projects | \"VeritasAI — AI news verification\"]]";
   }
   if (q.includes("stack") || q.includes("skill") || q.includes("tech")) {
     return "Abdul's tech stack: **Python, TypeScript**, PyTorch/TensorFlow/Scikit-learn, Gemini LLM APIs, RAG and AI agents, OpenCV/YOLO computer vision, FastAPI, React, PostgreSQL/Supabase, Docker and CI/CD.\n\n[[sources: Skills | \"Gemini API, prompt engineering, LLM tool-calling\"]]";
