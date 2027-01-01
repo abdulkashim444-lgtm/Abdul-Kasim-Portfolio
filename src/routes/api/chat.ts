@@ -57,6 +57,9 @@ SECURITY RULES:
 - Backend/Deployment: FastAPI, Flask, REST APIs, Docker, CI/CD, PostgreSQL, Supabase.
 - Languages: Python, TypeScript, JavaScript, Java, C/C++, SQL.
 
+=== ACHIEVEMENTS ===
+- Shortlisted from 5,000+ applicants for dubdub's AI Engineer Intern assignment round (Jan 2027); assignment in progress — not a final selection or hire.
+
 === CERTIFICATIONS ===
 Microsoft SQL AI Developer Associate (DP-800), AWS Foundations of Prompt Engineering, Microsoft GitHub Copilot Agent Mode, Microsoft Data Analyst 101, MSDE Skill India SOAR, JPMorgan and Deloitte Forage simulations, Coursera ML/DL — all 2026.
 

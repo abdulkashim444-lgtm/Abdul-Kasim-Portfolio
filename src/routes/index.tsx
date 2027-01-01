@@ -188,6 +188,7 @@ const PROJECT_CATEGORIES = ["All", "AI/ML", "Full Stack", "Data", "Computer Visi
 
 
 const CERTIFICATIONS = [
+  { title: "Shortlisted from 5,000+ applicants", issuer: "dubdub — AI Engineer Intern assignment round, in progress", year: "Jan 2027", icon: Trophy },
   { title: "SQL AI Developer Associate (DP-800)", issuer: "Microsoft", year: "2026", icon: Database },
   { title: "Foundations of Prompt Engineering", issuer: "AWS Training & Certification", year: "2026", icon: Sparkles },
   { title: "Building Applications with GitHub Copilot Agent Mode", issuer: "Microsoft", year: "2026", icon: Code2 },
@@ -369,6 +370,10 @@ function Hero() {
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
             className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass text-xs font-medium text-muted-foreground mb-6">
             <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" /> Available for opportunities
+          </motion.div>
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
+            className="flex items-center gap-2 px-3 py-1.5 rounded-full glass text-xs font-medium text-accent mb-6 w-fit">
+            <Trophy size={13} /> Shortlisted from 5,000+ applicants — dubdub AI Engineer Intern assignment round (Jan 2027)
           </motion.div>
           <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }}
             className="text-5xl md:text-7xl lg:text-8xl font-bold leading-[0.95] mb-6">
