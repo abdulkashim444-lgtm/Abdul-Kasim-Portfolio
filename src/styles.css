@@ -36,7 +36,7 @@
   --surface-2: oklch(0.23 0.022 260);
   --border-soft: oklch(1 0 0 / 8%);
   --muted: oklch(0.28 0.02 260);
-  --muted-foreground: oklch(0.7 0.02 260);
+  --muted-foreground: oklch(0.76 0.018 260);
   --accent: oklch(0.72 0.19 32);
   --accent-foreground: oklch(0.99 0 0);
   --accent-glow: oklch(0.78 0.17 48);
@@ -45,7 +45,18 @@
 
 @layer base {
   * { border-color: var(--border-soft); }
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
   html, body { background: var(--background); color: var(--foreground); }
+  body { overflow-x: hidden; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
   body {
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;

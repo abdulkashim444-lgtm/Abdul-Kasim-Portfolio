@@ -5,7 +5,7 @@ import {
   ArrowRight, Download, Github, Linkedin, Mail, MapPin, ExternalLink,
   Terminal, Code2, Cpu, Trophy, Briefcase, Calendar, X, Award, ShieldCheck,
   Layout, Server, Brain, BarChart, Database, Sparkles, CheckCircle2, LifeBuoy, Send, Loader2,
-  Instagram,
+  Instagram, ChevronDown, PlayCircle,
 } from "lucide-react";
 import { z } from "zod";
 import { Toaster, toast } from "sonner";
@@ -361,7 +361,7 @@ function Hero() {
   const { scrollYProgress } = useScroll();
   const y = useTransform(scrollYProgress, [0, 0.3], [0, -60]);
   return (
-    <section id="home" className="relative min-h-screen flex items-center pt-32 pb-20 overflow-hidden">
+    <section id="home" className="relative min-h-[100svh] flex items-center pt-28 pb-16 md:pt-32 md:pb-20 overflow-hidden scroll-mt-24">
       <div className="absolute inset-0 grid-bg opacity-70" />
       <motion.div style={{ y }} className="absolute -top-32 -left-32 w-[520px] h-[520px] rounded-full bg-accent/20 blur-[140px]" />
       <motion.div style={{ y }} className="absolute -bottom-40 -right-40 w-[520px] h-[520px] rounded-full bg-secondary-accent/25 blur-[140px]" />
@@ -379,13 +379,17 @@ function Hero() {
             className="text-5xl md:text-7xl lg:text-8xl font-bold leading-[0.95] mb-6">
             Hi, I'm <span className="text-gradient">Abdul Kasim</span>
           </motion.h1>
-          <motion.h2 initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.15 }}
-            className="text-2xl md:text-3xl font-display text-muted-foreground mb-8 min-h-[2.5rem]">
-            <span className="text-foreground">{typed}</span>
-            <span className="inline-block w-[2px] h-7 bg-accent ml-1 align-middle animate-pulse" />
+          <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.12 }}
+            className="text-xl md:text-3xl font-display font-semibold leading-snug mb-3">
+            AI Engineer <span className="text-accent">&amp;</span> Forward Deployed Engineer
+          </motion.p>
+          <motion.h2 initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.18 }}
+            className="text-base md:text-lg font-mono text-muted-foreground mb-7 min-h-[1.75rem]" aria-label={typed}>
+            <span className="text-foreground/90">{typed}</span>
+            <span className="inline-block w-[2px] h-5 bg-accent ml-1 align-middle animate-pulse" aria-hidden="true" />
           </motion.h2>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}
-            className="text-lg text-muted-foreground max-w-xl leading-relaxed mb-10">
+            className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed mb-8">
             I build AI products end-to-end — and I measure them. LLM applications, model evaluation
             and full-stack engineering, with honest numbers behind every claim.
           </motion.p>
@@ -393,8 +397,11 @@ function Hero() {
             <a href="#projects" className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-accent text-accent-foreground font-medium hover:shadow-glow-lg transition-all">
               View Projects <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
             </a>
-            <a href={RESUME_URL} download className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full glass hover:bg-surface-2 font-medium transition-colors">
+            <a href={RESUME_URL} download className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full glass hover:bg-surface-2 hover:border-accent/50 font-medium transition-colors">
               Resume <Download size={18} />
+            </a>
+            <a href="#contact" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-accent/40 text-accent font-medium hover:bg-accent/10 transition-colors">
+              Contact <Mail size={18} />
             </a>
             <div className="flex items-center gap-2 pl-2">
               <SocialIcon href="https://github.com/abdulkashim444-lgtm" label="GitHub"><Github size={18} /></SocialIcon>
@@ -402,6 +409,19 @@ function Hero() {
               <SocialIcon href="mailto:abdulkashim444@gmail.com" label="Email"><Mail size={18} /></SocialIcon>
             </div>
           </motion.div>
+          <motion.dl initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.48 }}
+            className="mt-9 grid grid-cols-3 max-w-xl divide-x divide-border-soft rounded-2xl glass overflow-hidden" aria-label="Key proof points">
+            {[
+              { value: "5", label: "Live demos" },
+              { value: "2,250+", label: "Coding problems" },
+              { value: "8.0/10", label: "B.Tech GPA" },
+            ].map((item) => (
+              <div key={item.label} className="px-3 py-4 text-center sm:px-5">
+                <dt className="order-2 mt-1 block text-[11px] sm:text-xs text-muted-foreground">{item.label}</dt>
+                <dd className="font-display text-xl sm:text-2xl font-bold text-foreground">{item.value}</dd>
+              </div>
+            ))}
+          </motion.dl>
         </div>
         <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9 }} className="relative flex justify-center">
           <div className="relative w-[18rem] h-[18rem] sm:w-[22rem] sm:h-[22rem] md:w-[26rem] md:h-[26rem] lg:w-[30rem] lg:h-[30rem] mx-auto">
@@ -468,6 +488,14 @@ function Hero() {
         </motion.div>
 
       </div>
+      <motion.a href="#projects" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9 }}
+        className="absolute bottom-5 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-1 text-[11px] font-mono uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-accent md:flex"
+        aria-label="Scroll to featured projects">
+        Scroll to projects
+        <motion.span animate={{ y: [0, 6, 0] }} transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}>
+          <ChevronDown size={18} aria-hidden="true" />
+        </motion.span>
+      </motion.a>
     </section>
   );
 }
@@ -488,7 +516,7 @@ function Marquee() {
 
 function SectionTitle({ eyebrow, title, sub }: { eyebrow: string; title: string; sub?: string }) {
   return (
-    <div className="text-center mb-16">
+    <div className="text-center mb-12 md:mb-16">
       <motion.div initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
         className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass text-xs font-mono text-accent mb-4 uppercase tracking-widest">
         {eyebrow}
@@ -502,7 +530,7 @@ function SectionTitle({ eyebrow, title, sub }: { eyebrow: string; title: string;
 
 function About() {
   return (
-    <section id="about" className="py-28 relative">
+    <section id="about" className="py-20 md:py-28 relative scroll-mt-24">
       <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
         <div className="grid grid-cols-2 gap-4">
           {STATS.map((s, i) => (
@@ -537,7 +565,7 @@ function About() {
 
 function Experience() {
   return (
-    <section id="experience" className="py-28 relative">
+    <section id="experience" className="py-20 md:py-28 relative scroll-mt-24">
       <div className="max-w-5xl mx-auto px-6">
         <SectionTitle eyebrow="Journey" title="Where I've worked" />
         <div className="relative pl-6 md:pl-10">
@@ -712,7 +740,7 @@ function Projects() {
   const filtered = filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
 
   return (
-    <section id="projects" className="py-28 relative">
+    <section id="projects" className="py-20 md:py-28 relative scroll-mt-24">
       <div className="max-w-7xl mx-auto px-6">
         <SectionTitle eyebrow="Selected Work" title="Featured Projects" sub="Real systems, real users, real impact — filter by category and dive into the details." />
 
@@ -760,7 +788,7 @@ function Projects() {
                 transition={{ type: "spring", stiffness: 220, damping: 24 }}
                 whileHover={{ y: -6 }}
                 onClick={() => setActive(p)}
-                className="group cursor-pointer relative rounded-3xl glass overflow-hidden border border-border-soft hover:border-accent/50 transition-colors"
+                className="group cursor-pointer relative rounded-3xl glass overflow-hidden border border-border-soft shadow-[0_18px_50px_-30px_rgba(0,0,0,0.9)] hover:border-accent/60 hover:shadow-glow transition-[border-color,box-shadow] duration-300"
               >
                 <div className="relative aspect-video overflow-hidden">
                   <img src={p.image} alt={p.title} loading="lazy"
@@ -769,20 +797,39 @@ function Projects() {
                   <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-background/80 backdrop-blur text-[10px] font-mono uppercase tracking-widest text-accent">
                     {p.category}
                   </span>
+                  <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-background/80 backdrop-blur text-[10px] font-mono uppercase tracking-widest text-foreground">
+                    <span className="h-1.5 w-1.5 rounded-full bg-green-400" aria-hidden="true" /> Live
+                  </span>
                 </div>
                 <div className="p-5">
                   <div className="flex items-start justify-between gap-3 mb-2">
                     <h3 className="text-lg font-display font-bold group-hover:text-accent transition-colors">{p.title}</h3>
                     <ArrowRight size={18} className="text-muted-foreground group-hover:text-accent group-hover:translate-x-1 transition-all shrink-0 mt-1" />
                   </div>
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-4 line-clamp-2">{p.description}</p>
-                  <div className="flex flex-wrap gap-1.5">
+                  <p className="text-sm text-muted-foreground leading-relaxed mb-3 line-clamp-2">{p.description}</p>
+                  <p className="mb-4 flex items-start gap-2 text-xs leading-relaxed text-foreground/85">
+                    <CheckCircle2 size={14} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+                    <span>{p.highlights[0]}</span>
+                  </p>
+                  <div className="flex flex-wrap gap-1.5 mb-5">
                     {p.tech.slice(0, 4).map((t) => (
                       <span key={t} className="px-2 py-0.5 rounded-full bg-surface-2 text-[10px] font-mono text-muted-foreground">{t}</span>
                     ))}
                     {p.tech.length > 4 && (
                       <span className="px-2 py-0.5 rounded-full bg-surface-2 text-[10px] font-mono text-muted-foreground">+{p.tech.length - 4}</span>
                     )}
+                  </div>
+                  <div className="flex items-center gap-2 border-t border-border-soft pt-4">
+                    <a href={p.live} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}
+                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-accent px-4 py-2.5 text-sm font-semibold text-accent-foreground transition-shadow hover:shadow-glow"
+                      aria-label={`Open live demo for ${p.title}`}>
+                      <PlayCircle size={16} aria-hidden="true" /> Live Demo
+                    </a>
+                    <a href={p.github} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}
+                      className="inline-flex items-center justify-center gap-2 rounded-full glass px-4 py-2.5 text-sm font-medium transition-colors hover:bg-surface-2 hover:text-accent"
+                      aria-label={`View code for ${p.title}`}>
+                      <Github size={16} aria-hidden="true" /> Code
+                    </a>
                   </div>
                 </div>
               </motion.article>
@@ -812,7 +859,7 @@ function Projects() {
 
 function Certifications() {
   return (
-    <section id="certifications" className="py-28 relative overflow-hidden">
+    <section id="certifications" className="py-20 md:py-28 relative overflow-hidden scroll-mt-24">
       <div className="absolute inset-0 grid-bg opacity-30" />
       <div className="max-w-7xl mx-auto px-6 relative">
         <SectionTitle
@@ -853,7 +900,7 @@ function Certifications() {
 
 function Skills() {
   return (
-    <section id="skills" className="py-28 relative">
+    <section id="skills" className="py-20 md:py-28 relative scroll-mt-24">
       <div className="max-w-7xl mx-auto px-6">
         <SectionTitle eyebrow="Toolkit" title="Technical Prowess" sub="The stack I reach for to build modern, scalable, intelligent software." />
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -1021,7 +1068,7 @@ function Contact() {
   };
 
   return (
-    <section id="contact" className="pt-28 pb-0 relative overflow-hidden">
+    <section id="contact" className="pt-20 md:pt-28 pb-0 relative overflow-hidden scroll-mt-24">
       <div className="absolute inset-0 grid-bg opacity-30" />
       {!prefersReducedMotion && (
         <motion.div
